@@ -10,8 +10,8 @@
     "typecheck": "tsc --noEmit",
     "android:sync": "npm run build && npx cap sync android",
     "android:open": "npx cap open android",
-    "db:reset:local": "supabase db reset && npx tsx supabase/seeds/runner.ts",
-    "db:seed:remote": "DATABASE_URL=\"$SUPABASE_DB_URL\" npx tsx supabase/seeds/runner.ts"
+    "db:reset:local": "npx supabase db reset && npx tsx supabase/seeders/runner.ts",
+    "db:seed:remote": "npx tsx supabase/seeders/runner.ts"
   },
   "repository": {
     "type": "git",
@@ -30,7 +30,9 @@
     "@capacitor/core": "^9.1.1",
     "@ionic/pwa-elements": "^3.4.0",
     "@supabase/supabase-js": "^2.120.0",
+    "dotenv": "^18.0.10",
     "lucide-react": "^1.89.0",
+    "pg": "^8.23.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
@@ -38,9 +40,11 @@
     "@capacitor/android": "^9.1.1",
     "@capacitor/cli": "^8.6.3",
     "@tailwindcss/vite": "^4.3.5",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "supabase": "^3.6.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
     "vite": "^8.4.2"

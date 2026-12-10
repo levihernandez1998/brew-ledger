@@ -1,5 +1,5 @@
 -- Table: public.config_settings
--- Stores system configuration options (DatabaseVersion, sex, unit_format, tax_regime, etc.)
+-- Stores system configuration options (database_version, sex, unit_format, tax_regime, etc.)
 
 create table if not exists public.config_settings (
   id uuid primary key default gen_random_uuid(),

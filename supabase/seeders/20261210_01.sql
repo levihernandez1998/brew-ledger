@@ -15,11 +15,11 @@ values
 on conflict (code) do nothing;
 -- ROLES SEEDER: END
 
--- UPDATE configSettings code == "database", configType == "databaseVersion": begin
+-- UPDATE config_settings code == "database", config_type == "database_version": begin
 -- concat format: YYYY.MM.DD.VV
-update public.configSettings
-set value = concat(year_version, '.', month_version, '.', day_version, '.', version_number)
-where code = 'database' and configType = 'databaseVersion';
--- UPDATE configSettings code == "database", configType == "databaseVersion": end
+update public.config_settings
+set name = concat(year_version, '.', month_version, '.', day_version, '.', version_number)
+where code = 'database' and config_type = 'database_version';
+-- UPDATE config_settings code == "database", config_type == "database_version": end
 
 end $$;
