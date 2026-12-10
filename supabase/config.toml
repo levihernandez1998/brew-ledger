@@ -14,8 +14,8 @@ shadow_port = 54320
 major_version = 15
 
 [db.seed]
-enabled = true
-sql_paths = ["./seeders/*.sql"]
+enabled = false
+sql_paths = []
 
 [studio]
 enabled = true

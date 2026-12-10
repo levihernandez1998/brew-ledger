@@ -1,3 +1,12 @@
+do $$
+declare 
+  year_version text := '2026';
+  month_version text := '12';
+  day_version text := '10';
+  version_number text := '03';
+begin
+
+-- seeder logic: start
 -- Seeder: public.role_permissions
 -- Superadmin gets view permission on Dashboard; admin & staff start with false.
 
@@ -14,3 +23,13 @@ cross join public.modules m
 where r.code in ('admin', 'staff')
   and m.code = 'dashboard'
 on conflict (role_code, module_id) do nothing;
+-- seeder logic: end
+
+-- UPDATE configSettings code == "database", configType == "databaseVersion": begin
+-- concat format: YYYY.MM.DD.VV
+update public.configSettings
+set value = concat(year_version, '.', month_version, '.', day_version, '.', version_number)
+where code = 'database' and configType = 'databaseVersion';
+-- UPDATE configSettings code == "database", configType == "databaseVersion": end
+
+end $$;

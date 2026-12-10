@@ -1,10 +1,22 @@
+
+
+do $$
+declare 
+  year_version text := '2026';
+  month_version text := '12';
+  day_version text := '10';
+  version_number text := '04';
+begin
+
+-- seeder logic: start
+
 -- Seeder: public.profiles (plus corresponding Supabase auth.users & auth.identities)
 -- Initial superadmin user: Seasoned Hernandez (username: superadmin)
 
 do $$
 declare
   superadmin_id uuid := '00000000-0000-0000-0000-000000000001';
-  auth_email text := 'superadmin@users.brewledger.local';
+  auth_email text := 'superadmin@brewledger.local';
 begin
   perform set_config('search_path', 'public, extensions, auth', true);
 
@@ -122,3 +134,14 @@ begin
       status = excluded.status;
 end
 $$;
+
+-- seeder logic: end
+
+-- UPDATE configSettings code == "database", configType == "databaseVersion": begin
+-- concat format: YYYY.MM.DD.VV
+update public.configSettings
+set value = concat(year_version, '.', month_version, '.', day_version, '.', version_number)
+where code = 'database' and configType = 'databaseVersion';
+-- UPDATE configSettings code == "database", configType == "databaseVersion": end
+
+end $$;
