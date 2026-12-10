@@ -1,0 +1,28 @@
+import type { AuthSession } from '../domain/entities';
+import { assertSuperadminAccess } from '../domain/policies';
+import type { AuthRepository } from '../domain/repository';
+
+export async function verifySuperadminSession(
+  session: AuthSession | null,
+  repository: AuthRepository,
+): Promise<AuthSession | null> {
+  if (!session) {
+    return null;
+  }
+
+  const access = await repository.getAccountAccess(session.user.id);
+  const enrichedSession: AuthSession = {
+    user: {
+      ...session.user,
+      username: access.username ?? session.user.username,
+    },
+  };
+
+  try {
+    assertSuperadminAccess(enrichedSession.user, access);
+    return enrichedSession;
+  } catch (err) {
+    await repository.signOut();
+    throw err;
+  }
+}
