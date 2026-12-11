@@ -1,18 +1,27 @@
-import { Activity, Coffee, FolderTree, KeyRound, LogOut, RefreshCw, ShieldAlert, Users } from 'lucide-react';
-import type { PhotoCapturePort } from '../../../shared/domain/camera';
-import { getPlatformLabel } from '../../../shared/infrastructure/platform';
-import { MetricCard } from '../../../shared/ui/MetricCard';
-import { signOutUser } from '../../auth/application/signOut';
-import type { AuthUser } from '../../auth/domain/entities';
-import type { AuthRepository } from '../../auth/domain/repository';
-import { hasEvaluatedPermission } from '../../permissions/domain/evaluator';
-import type { PermissionsRepository } from '../../permissions/domain/repository';
-import { PermissionsMatrixCard } from '../../permissions/presentation/PermissionsMatrixCard';
-import type { ProfileManagementRepository } from '../../profiles/domain/repository';
-import { ProfileDirectoryCard } from '../../profiles/presentation/ProfileDirectoryCard';
-import type { DashboardRepository } from '../domain/repository';
-import { AuditLogCard } from './AuditLogCard';
-import { useSuperadminOverview } from './useSuperadminOverview';
+import {
+  Activity,
+  Coffee,
+  FolderTree,
+  KeyRound,
+  LogOut,
+  RefreshCw,
+  ShieldAlert,
+  Users,
+} from "lucide-react";
+import type { PhotoCapturePort } from "../../../shared/domain/camera/camera";
+import { getPlatformLabel } from "../../../shared/infrastructure/platform";
+import { MetricCard } from "../../../shared/ui/MetricCard";
+import { signOutUser } from "../../auth/application/signOut";
+import type { AuthUser } from "../../auth/domain/entities";
+import type { AuthRepository } from "../../auth/domain/repository";
+import { hasEvaluatedPermission } from "../../permissions/domain/evaluator";
+import type { PermissionsRepository } from "../../permissions/domain/repository";
+import { PermissionsMatrixCard } from "../../permissions/presentation/PermissionsMatrixCard";
+import type { ProfileManagementRepository } from "../../profiles/domain/repository";
+import { ProfileDirectoryCard } from "../../profiles/presentation/ProfileDirectoryCard";
+import type { DashboardRepository } from "../domain/repository";
+import { AuditLogCard } from "./AuditLogCard";
+import { useSuperadminOverview } from "./useSuperadminOverview";
 
 interface DashboardPageProps {
   user: AuthUser;
@@ -46,7 +55,8 @@ export function DashboardPage({
 
   const metrics = overview?.metrics;
   const canViewDashboard =
-    !overview || hasEvaluatedPermission(overview.effectivePermissions, 'dashboard', 'view');
+    !overview ||
+    hasEvaluatedPermission(overview.effectivePermissions, "dashboard", "view");
 
   return (
     <div className="min-h-screen bg-stone-950 text-stone-100">
@@ -58,13 +68,15 @@ export function DashboardPage({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-base font-bold tracking-tight">BrewLedger</h1>
+                <h1 className="text-base font-bold tracking-tight">
+                  BrewLedger
+                </h1>
                 <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-amber-300 border border-amber-500/30">
                   Superadmin
                 </span>
               </div>
               <p className="text-xs text-stone-400">
-                @{user.username ?? 'superadmin'} • {getPlatformLabel()}
+                @{user.username ?? "superadmin"} • {getPlatformLabel()}
               </p>
             </div>
           </div>
@@ -76,7 +88,9 @@ export function DashboardPage({
               disabled={loading}
               className="inline-flex items-center gap-1.5 rounded-xl border border-stone-700 bg-stone-900 px-3 py-2 text-xs font-medium text-stone-200 hover:border-stone-500 disabled:opacity-60"
             >
-              <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
+              <RefreshCw
+                className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`}
+              />
               <span className="hidden sm:inline">Refresh</span>
             </button>
             <button
@@ -103,9 +117,13 @@ export function DashboardPage({
           <div className="rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 flex items-center gap-3 text-sm text-amber-200">
             <ShieldAlert className="h-5 w-5 shrink-0 text-amber-400" />
             <div>
-              <p className="font-semibold">Dashboard View Permission Disabled</p>
+              <p className="font-semibold">
+                Dashboard View Permission Disabled
+              </p>
               <p className="text-xs text-amber-200/80">
-                The <code className="px-1 rounded bg-stone-900">Dashboard</code> view permission is turned off for your role. Re-enable it in the permission matrix below.
+                The <code className="px-1 rounded bg-stone-900">Dashboard</code>{" "}
+                view permission is turned off for your role. Re-enable it in the
+                permission matrix below.
               </p>
             </div>
           </div>
@@ -116,22 +134,26 @@ export function DashboardPage({
             <MetricCard
               icon={<Users className="h-4 w-4 text-amber-400" />}
               label="Active / Total Users"
-              value={metrics ? `${metrics.activeUsersCount} / ${metrics.totalUsers}` : '—'}
+              value={
+                metrics
+                  ? `${metrics.activeUsersCount} / ${metrics.totalUsers}`
+                  : "—"
+              }
             />
             <MetricCard
               icon={<KeyRound className="h-4 w-4 text-emerald-400" />}
               label="Roles"
-              value={metrics ? String(metrics.rolesCount) : '—'}
+              value={metrics ? String(metrics.rolesCount) : "—"}
             />
             <MetricCard
               icon={<FolderTree className="h-4 w-4 text-sky-400" />}
               label="Modules &amp; Sub-Modules"
-              value={metrics ? String(metrics.modulesCount) : '—'}
+              value={metrics ? String(metrics.modulesCount) : "—"}
             />
             <MetricCard
               icon={<Activity className="h-4 w-4 text-violet-400" />}
               label="Audit Events"
-              value={metrics ? String(metrics.auditEventsCount) : '—'}
+              value={metrics ? String(metrics.auditEventsCount) : "—"}
             />
           </section>
         )}
@@ -162,7 +184,10 @@ export function DashboardPage({
               onProfileSaved={handleProfileSaved}
               onProfileDeleted={handleProfileDeleted}
             />
-            <AuditLogCard auditLogs={overview?.auditLogs ?? []} loading={loading} />
+            <AuditLogCard
+              auditLogs={overview?.auditLogs ?? []}
+              loading={loading}
+            />
           </div>
         </div>
       </main>

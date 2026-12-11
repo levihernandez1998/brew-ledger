@@ -1,6 +1,6 @@
-import type { UserRole, UserStatus } from '../../auth/domain/entities';
+import { UserRole, UserStatus } from "../auth/entities";
 
-export type SexOption = 'male' | 'female' | 'other';
+export type SexOption = "male" | "female" | "other";
 
 export interface Profile {
   id: string;
@@ -42,8 +42,10 @@ export interface ProfileFormValues {
   status: UserStatus;
 }
 
-export function formatProfileFullName(profile: Pick<Profile, 'first_name' | 'middle_name' | 'last_name' | 'suffix'>): string {
-  const middle = profile.middle_name ? ` ${profile.middle_name}` : '';
-  const suffix = profile.suffix ? ` ${profile.suffix}` : '';
+export function formatProfileFullName(
+  profile: Pick<Profile, "first_name" | "middle_name" | "last_name" | "suffix">,
+): string {
+  const middle = profile.middle_name ? ` ${profile.middle_name}` : "";
+  const suffix = profile.suffix ? ` ${profile.suffix}` : "";
   return `${profile.last_name}, ${profile.first_name}${middle}${suffix}`;
 }

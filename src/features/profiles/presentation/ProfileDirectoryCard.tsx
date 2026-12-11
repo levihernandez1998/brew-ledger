@@ -1,11 +1,14 @@
-import { useState } from 'react';
-import { Pencil, Power, Shield, Trash2, UserPlus } from 'lucide-react';
-import type { PhotoCapturePort } from '../../../shared/domain/camera';
-import type { RoleDefinition } from '../../permissions/domain/entities';
-import { deleteUserProfile, setUserProfileStatus } from '../application/manageProfiles';
-import { formatProfileFullName, type Profile } from '../domain/entities';
-import type { ProfileManagementRepository } from '../domain/repository';
-import { ProfileFormModal } from './ProfileFormModal';
+import { useState } from "react";
+import { Pencil, Power, Shield, Trash2, UserPlus } from "lucide-react";
+import type { PhotoCapturePort } from "../../../shared/domain/camera/camera";
+import type { RoleDefinition } from "../../permissions/domain/entities";
+import {
+  deleteUserProfile,
+  setUserProfileStatus,
+} from "../application/manageProfiles";
+import { formatProfileFullName, type Profile } from "../domain/entities";
+import type { ProfileManagementRepository } from "../domain/repository";
+import { ProfileFormModal } from "./ProfileFormModal";
 
 interface ProfileDirectoryCardProps {
   currentUserId: string;
@@ -28,19 +31,27 @@ export function ProfileDirectoryCard({
   onProfileSaved,
   onProfileDeleted,
 }: ProfileDirectoryCardProps) {
-  const [modalProfile, setModalProfile] = useState<Profile | null | undefined>(undefined);
+  const [modalProfile, setModalProfile] = useState<Profile | null | undefined>(
+    undefined,
+  );
   const [busyId, setBusyId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   async function handleToggleStatus(profile: Profile) {
     setError(null);
     setBusyId(profile.id);
-    const nextStatus = profile.status === 'active' ? 'inactive' : 'active';
+    const nextStatus = profile.status === "active" ? "inactive" : "active";
     try {
-      const updated = await setUserProfileStatus(profile.id, nextStatus, profileRepository);
+      const updated = await setUserProfileStatus(
+        profile.id,
+        nextStatus,
+        profileRepository,
+      );
       onProfileSaved(updated);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to update account status.');
+      setError(
+        err instanceof Error ? err.message : "Unable to update account status.",
+      );
     } finally {
       setBusyId(null);
     }
@@ -53,7 +64,9 @@ export function ProfileDirectoryCard({
       await deleteUserProfile(profile.id, profileRepository);
       onProfileDeleted(profile.id);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to delete profile.');
+      setError(
+        err instanceof Error ? err.message : "Unable to delete profile.",
+      );
     } finally {
       setBusyId(null);
     }
@@ -64,7 +77,9 @@ export function ProfileDirectoryCard({
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Shield className="h-4 w-4 text-amber-400" />
-          <h2 className="text-base font-semibold text-stone-100">User Profiles</h2>
+          <h2 className="text-base font-semibold text-stone-100">
+            User Profiles
+          </h2>
         </div>
         <button
           type="button"
@@ -86,7 +101,7 @@ export function ProfileDirectoryCard({
         {profiles.map((profile) => {
           const isSelf = profile.id === currentUserId;
           const isBusy = busyId === profile.id;
-          const isActive = profile.status === 'active';
+          const isActive = profile.status === "active";
 
           return (
             <div
@@ -113,7 +128,7 @@ export function ProfileDirectoryCard({
                     </p>
                     <p className="truncate text-[11px] text-stone-400">
                       @{profile.username}
-                      {profile.email ? ` • ${profile.email}` : ''}
+                      {profile.email ? ` • ${profile.email}` : ""}
                     </p>
                   </div>
                 </div>
@@ -122,8 +137,8 @@ export function ProfileDirectoryCard({
                   <span
                     className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase ${
                       isActive
-                        ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
-                        : 'bg-red-500/15 text-red-300 border border-red-500/30'
+                        ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
+                        : "bg-red-500/15 text-red-300 border border-red-500/30"
                     }`}
                   >
                     {profile.status}
@@ -153,15 +168,15 @@ export function ProfileDirectoryCard({
                         type="button"
                         disabled={isBusy}
                         onClick={() => void handleToggleStatus(profile)}
-                        title={isActive ? 'Deactivate user' : 'Activate user'}
+                        title={isActive ? "Deactivate user" : "Activate user"}
                         className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 text-[10px] disabled:opacity-50 ${
                           isActive
-                            ? 'border-amber-500/40 text-amber-300 hover:bg-amber-500/10'
-                            : 'border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10'
+                            ? "border-amber-500/40 text-amber-300 hover:bg-amber-500/10"
+                            : "border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10"
                         }`}
                       >
                         <Power className="h-3 w-3" />
-                        {isActive ? 'Deactivate' : 'Activate'}
+                        {isActive ? "Deactivate" : "Activate"}
                       </button>
                       <button
                         type="button"

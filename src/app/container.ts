@@ -1,8 +1,8 @@
-import { SupabaseAuthRepository } from '../features/auth/infrastructure/supabaseAuthRepository';
-import { EdgeDashboardRepository } from '../features/dashboard/infrastructure/edgeDashboardRepository';
-import { EdgePermissionsRepository } from '../features/permissions/infrastructure/edgePermissionsRepository';
-import { EdgeProfileRepository } from '../features/profiles/infrastructure/edgeProfileRepository';
-import { CapacitorCameraAdapter } from '../shared/infrastructure/capacitorCameraAdapter';
+import { SupabaseAuthRepository } from "../shared/infrastructure/supabase/supabaseAuthRepository";
+import { EdgeDashboardRepository } from "../shared/infrastructure/dashboard/edgeDashboardRepository";
+import { EdgePermissionsRepository } from "../shared/infrastructure/permission/edgePermissionsRepository";
+import { EdgeProfileRepository } from "../shared/infrastructure/profile/edgeProfileRepository";
+import { CapacitorCameraAdapter } from "../shared/infrastructure/capacitor/capacitorCameraAdapter";
 
 export const appContainer = {
   authRepository: new SupabaseAuthRepository(),

@@ -1,4 +1,8 @@
-import type { CapturedPhoto, PhotoCapturePort, PhotoInputSource } from '../domain/camera';
+import type {
+  CapturedPhoto,
+  PhotoCapturePort,
+  PhotoInputSource,
+} from "../../shared/domain/camera/camera";
 
 export async function captureReceiptPhoto(
   source: PhotoInputSource,

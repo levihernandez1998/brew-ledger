@@ -1,13 +1,13 @@
-import type { Session, User } from '@supabase/supabase-js';
-import { isSupabaseConfigured, supabaseClient } from '../../../shared/infrastructure/supabaseClient';
+import type { Session, User } from "@supabase/supabase-js";
+import { isSupabaseConfigured, supabaseClient } from "./supabaseClient";
 import type {
   AuthSession,
   SignInCredentials,
   UserAccountAccess,
   UserRole,
   UserStatus,
-} from '../domain/entities';
-import type { AuthRepository } from '../domain/repository';
+} from "../domain/entities";
+import type { AuthRepository } from "../domain/repository";
 
 interface AuthLoginEdgeResponse {
   principal: {
@@ -22,15 +22,28 @@ interface AuthLoginEdgeResponse {
   };
 }
 
-function mapUser(user: User, username: string | null = null, email: string | null = null): AuthSession['user'] {
-  const rawEmail = email ?? (typeof user.user_metadata?.email === 'string' ? user.user_metadata.email : null);
+function mapUser(
+  user: User,
+  username: string | null = null,
+  email: string | null = null,
+): AuthSession["user"] {
+  const rawEmail =
+    email ??
+    (typeof user.user_metadata?.email === "string"
+      ? user.user_metadata.email
+      : null);
   return {
     id: user.id,
     username:
       username ??
-      (typeof user.user_metadata?.username === 'string' ? user.user_metadata.username : null),
+      (typeof user.user_metadata?.username === "string"
+        ? user.user_metadata.username
+        : null),
     email: rawEmail,
-    appRole: typeof user.app_metadata?.role === 'string' ? user.app_metadata.role : null,
+    appRole:
+      typeof user.app_metadata?.role === "string"
+        ? user.app_metadata.role
+        : null,
   };
 }
 
@@ -39,10 +52,13 @@ function mapSession(session: Session | null): AuthSession | null {
   return { user: mapUser(session.user) };
 }
 
-async function extractEdgeErrorMessage(error: unknown, fallback: string): Promise<string> {
-  if (error && typeof error === 'object' && 'context' in error) {
+async function extractEdgeErrorMessage(
+  error: unknown,
+  fallback: string,
+): Promise<string> {
+  if (error && typeof error === "object" && "context" in error) {
     const context = (error as { context?: Response }).context;
-    if (context && typeof context.json === 'function') {
+    if (context && typeof context.json === "function") {
       try {
         const body = (await context.json()) as { error?: string };
         if (body?.error) return body.error;
@@ -62,35 +78,48 @@ export class SupabaseAuthRepository implements AuthRepository {
     return isSupabaseConfigured && supabaseClient !== null;
   }
 
-  async signInWithUsername(credentials: SignInCredentials): Promise<AuthSession> {
+  async signInWithUsername(
+    credentials: SignInCredentials,
+  ): Promise<AuthSession> {
     if (!supabaseClient) {
-      throw new Error('Supabase client is not configured.');
+      throw new Error("Supabase client is not configured.");
     }
 
-    const { data, error } = await supabaseClient.functions.invoke<AuthLoginEdgeResponse>('auth-login', {
-      method: 'POST',
-      body: {
-        username: credentials.username,
-        password: credentials.password,
-      },
-    });
+    const { data, error } =
+      await supabaseClient.functions.invoke<AuthLoginEdgeResponse>(
+        "auth-login",
+        {
+          method: "POST",
+          body: {
+            username: credentials.username,
+            password: credentials.password,
+          },
+        },
+      );
 
     if (error) {
-      const message = await extractEdgeErrorMessage(error, 'Invalid username or password.');
+      const message = await extractEdgeErrorMessage(
+        error,
+        "Invalid username or password.",
+      );
       throw new Error(message);
     }
 
     if (!data?.session?.access_token || !data.session.refresh_token) {
-      throw new Error('Authentication did not return a valid session.');
+      throw new Error("Authentication did not return a valid session.");
     }
 
-    const { data: sessionResult, error: setSessionError } = await supabaseClient.auth.setSession({
-      access_token: data.session.access_token,
-      refresh_token: data.session.refresh_token,
-    });
+    const { data: sessionResult, error: setSessionError } =
+      await supabaseClient.auth.setSession({
+        access_token: data.session.access_token,
+        refresh_token: data.session.refresh_token,
+      });
 
     if (setSessionError || !sessionResult.user) {
-      throw new Error(setSessionError?.message ?? 'Failed to establish authenticated session.');
+      throw new Error(
+        setSessionError?.message ??
+          "Failed to establish authenticated session.",
+      );
     }
 
     return {
@@ -113,13 +142,15 @@ export class SupabaseAuthRepository implements AuthRepository {
     }
 
     const { data, error } = await supabaseClient
-      .from('profiles')
-      .select('username, role, status')
-      .eq('id', userId)
+      .from("profiles")
+      .select("username, role, status")
+      .eq("id", userId)
       .maybeSingle();
 
     if (error) {
-      throw new Error(`Unable to verify account status and role: ${error.message}`);
+      throw new Error(
+        `Unable to verify account status and role: ${error.message}`,
+      );
     }
 
     return {
@@ -138,9 +169,11 @@ export class SupabaseAuthRepository implements AuthRepository {
   onSessionChange(listener: (session: AuthSession | null) => void): () => void {
     if (!supabaseClient) return () => {};
 
-    const { data } = supabaseClient.auth.onAuthStateChange((_event, nextSession) => {
-      listener(mapSession(nextSession));
-    });
+    const { data } = supabaseClient.auth.onAuthStateChange(
+      (_event, nextSession) => {
+        listener(mapSession(nextSession));
+      },
+    );
 
     return () => {
       data.subscription.unsubscribe();

@@ -1,5 +1,5 @@
-import type { UserStatus } from '../../auth/domain/entities';
-import type { Profile, ProfileFormValues } from './entities';
+import { UserStatus } from "../auth/entities";
+import type { Profile, ProfileFormValues } from "./entities";
 
 export interface ProfileManagementRepository {
   create(values: ProfileFormValues): Promise<Profile>;

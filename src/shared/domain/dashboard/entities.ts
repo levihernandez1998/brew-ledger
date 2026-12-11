@@ -1,18 +1,18 @@
-import type { UserRole, UserStatus } from '../../auth/domain/entities';
-import type {
+import { UserRole, UserStatus } from "../auth/entities";
+import {
   EvaluatedPermissionNode,
   ModuleNode,
   RoleDefinition,
   RolePermission,
-} from '../../permissions/domain/entities';
-import type { Profile } from '../../profiles/domain/entities';
+} from "../permission/entities";
+import { Profile } from "../profile/entities";
 
 export type AuditAction =
-  | 'created'
-  | 'edited'
-  | 'deleted'
-  | 'activated'
-  | 'deactivated'
+  | "created"
+  | "edited"
+  | "deleted"
+  | "activated"
+  | "deactivated"
   | (string & {});
 
 export interface AuditLog {
