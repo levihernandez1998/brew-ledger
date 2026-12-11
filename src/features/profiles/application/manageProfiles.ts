@@ -1,7 +1,10 @@
-import type { UserStatus } from '../../auth/domain/entities';
-import type { Profile, ProfileFormValues } from '../domain/entities';
-import type { ProfileManagementRepository } from '../domain/repository';
-import { validateProfileForm } from '../domain/validation';
+import { UserStatus } from "../../../shared/domain/auth/entities";
+import type {
+  Profile,
+  ProfileFormValues,
+} from "../../../shared/domain/profile/entities";
+import type { ProfileManagementRepository } from "../../../shared/domain/profile/repository";
+import { validateProfileForm } from "../../../shared/domain/profile/validation";
 
 export async function createUserProfile(
   values: ProfileFormValues,

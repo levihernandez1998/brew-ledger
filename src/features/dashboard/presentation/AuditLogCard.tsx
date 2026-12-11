@@ -1,4 +1,7 @@
-import type { AuditAction, AuditLog } from '../domain/entities';
+import {
+  AuditAction,
+  AuditLog,
+} from "../../../shared/domain/dashboard/entities";
 
 interface AuditLogCardProps {
   auditLogs: readonly AuditLog[];
@@ -6,15 +9,18 @@ interface AuditLogCardProps {
 }
 
 const ACTION_BADGE_STYLES: Record<string, string> = {
-  created: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
-  activated: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
-  edited: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
-  deactivated: 'bg-orange-500/15 text-orange-300 border-orange-500/30',
-  deleted: 'bg-red-500/15 text-red-300 border-red-500/30',
+  created: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+  activated: "bg-sky-500/15 text-sky-300 border-sky-500/30",
+  edited: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+  deactivated: "bg-orange-500/15 text-orange-300 border-orange-500/30",
+  deleted: "bg-red-500/15 text-red-300 border-red-500/30",
 };
 
 function getActionBadgeClass(action: AuditAction): string {
-  return ACTION_BADGE_STYLES[action.toLowerCase()] ?? 'bg-stone-800 text-stone-300 border-stone-700';
+  return (
+    ACTION_BADGE_STYLES[action.toLowerCase()] ??
+    "bg-stone-800 text-stone-300 border-stone-700"
+  );
 }
 
 export function AuditLogCard({ auditLogs, loading }: AuditLogCardProps) {
@@ -34,17 +40,19 @@ export function AuditLogCard({ auditLogs, loading }: AuditLogCardProps) {
                 {log.action}
               </span>
               <span className="font-mono text-[10px] text-stone-500">
-                {log.target_table ?? 'system'}
+                {log.target_table ?? "system"}
               </span>
             </div>
             <p className="text-[11px] text-stone-400">
-              {log.target_id ? `Record: ${log.target_id.slice(0, 8)}… • ` : ''}
+              {log.target_id ? `Record: ${log.target_id.slice(0, 8)}… • ` : ""}
               {new Date(log.created_at).toLocaleString()}
             </p>
           </div>
         ))}
         {!loading && auditLogs.length === 0 && (
-          <p className="text-xs text-stone-500">No audit events recorded yet.</p>
+          <p className="text-xs text-stone-500">
+            No audit events recorded yet.
+          </p>
         )}
       </div>
     </section>

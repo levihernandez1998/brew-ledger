@@ -1,6 +1,8 @@
-import type { AdminOverview } from '../domain/entities';
-import type { DashboardRepository } from '../domain/repository';
+import { AdminOverview } from "../../../shared/domain/dashboard/entities";
+import { DashboardRepository } from "../../../shared/domain/dashboard/repository";
 
-export async function getSuperadminOverview(repository: DashboardRepository): Promise<AdminOverview> {
+export async function getSuperadminOverview(
+  repository: DashboardRepository,
+): Promise<AdminOverview> {
   return repository.fetchOverview();
 }

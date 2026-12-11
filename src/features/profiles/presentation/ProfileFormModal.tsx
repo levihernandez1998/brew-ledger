@@ -2,14 +2,17 @@ import { useState, type FormEvent } from "react";
 import { Camera, Loader2, X } from "lucide-react";
 import { captureReceiptPhoto } from "../../common/capturePhoto";
 import type { PhotoCapturePort } from "../../../shared/domain/camera/camera";
-import type { UserRole, UserStatus } from "../../auth/domain/entities";
-import type { RoleDefinition } from "../../permissions/domain/entities";
 import {
   createUserProfile,
   updateUserProfile,
 } from "../application/manageProfiles";
-import type { Profile, ProfileFormValues, SexOption } from "../domain/entities";
-import type { ProfileManagementRepository } from "../domain/repository";
+import type { RoleDefinition } from "../../../shared/domain/permission/entities";
+import type {
+  Profile,
+  ProfileFormValues,
+  SexOption,
+} from "../../../shared/domain/profile/entities";
+import type { ProfileManagementRepository } from "../../../shared/domain/profile/repository";
 
 interface ProfileFormModalProps {
   profile: Profile | null;

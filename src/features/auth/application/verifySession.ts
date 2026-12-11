@@ -1,6 +1,6 @@
-import type { AuthSession } from '../domain/entities';
-import { assertSuperadminAccess } from '../domain/policies';
-import type { AuthRepository } from '../domain/repository';
+import type { AuthSession } from "../../../shared/domain/auth/entities";
+import { assertSuperadminAccess } from "../../../shared/domain/auth/policies";
+import type { AuthRepository } from "../../../shared/domain/auth/repository";
 
 export async function verifySuperadminSession(
   session: AuthSession | null,

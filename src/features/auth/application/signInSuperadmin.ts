@@ -1,6 +1,9 @@
-import type { AuthSession, SignInCredentials } from '../domain/entities';
-import { assertSuperadminAccess } from '../domain/policies';
-import type { AuthRepository } from '../domain/repository';
+import {
+  AuthSession,
+  SignInCredentials,
+} from "../../../shared/domain/auth/entities";
+import { assertSuperadminAccess } from "../../../shared/domain/auth/policies";
+import type { AuthRepository } from "../../../shared/domain/auth/repository";
 
 const USERNAME_PATTERN = /^[A-Za-z0-9_]+$/;
 
@@ -9,16 +12,20 @@ export async function signInSuperadmin(
   repository: AuthRepository,
 ): Promise<AuthSession> {
   if (!repository.isConfigured()) {
-    throw new Error('Configure VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in .env before signing in.');
+    throw new Error(
+      "Configure VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in .env before signing in.",
+    );
   }
 
   const username = credentials.username.trim();
   if (!username || !credentials.password) {
-    throw new Error('Please enter both your superadmin username and password.');
+    throw new Error("Please enter both your superadmin username and password.");
   }
 
   if (!USERNAME_PATTERN.test(username)) {
-    throw new Error('Username may only contain letters, numbers, and underscores (_), with no spaces.');
+    throw new Error(
+      "Username may only contain letters, numbers, and underscores (_), with no spaces.",
+    );
   }
 
   const session = await repository.signInWithUsername({

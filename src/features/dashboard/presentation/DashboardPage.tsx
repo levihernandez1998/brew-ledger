@@ -12,16 +12,16 @@ import type { PhotoCapturePort } from "../../../shared/domain/camera/camera";
 import { getPlatformLabel } from "../../../shared/infrastructure/platform";
 import { MetricCard } from "../../../shared/ui/MetricCard";
 import { signOutUser } from "../../auth/application/signOut";
-import type { AuthUser } from "../../auth/domain/entities";
-import type { AuthRepository } from "../../auth/domain/repository";
-import { hasEvaluatedPermission } from "../../permissions/domain/evaluator";
-import type { PermissionsRepository } from "../../permissions/domain/repository";
 import { PermissionsMatrixCard } from "../../permissions/presentation/PermissionsMatrixCard";
-import type { ProfileManagementRepository } from "../../profiles/domain/repository";
 import { ProfileDirectoryCard } from "../../profiles/presentation/ProfileDirectoryCard";
-import type { DashboardRepository } from "../domain/repository";
 import { AuditLogCard } from "./AuditLogCard";
 import { useSuperadminOverview } from "./useSuperadminOverview";
+import { AuthUser } from "@supabase/supabase-js";
+import { AuthRepository } from "../../../shared/domain/auth/repository";
+import { DashboardRepository } from "../../../shared/domain/dashboard/repository";
+import { ProfileManagementRepository } from "../../../shared/domain/profile/repository";
+import { PermissionsRepository } from "../../../shared/domain/permission/repository";
+import { hasEvaluatedPermission } from "../../../shared/domain/permission/evaluator";
 
 interface DashboardPageProps {
   user: AuthUser;

@@ -1,12 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
-import type {
-  ModuleNode,
-  RoleDefinition,
-  RolePermission,
-} from '../../permissions/domain/entities';
-import type { Profile } from '../../profiles/domain/entities';
-import { getSuperadminOverview } from '../application/getSuperadminOverview';
-import type { AdminOverview } from '../domain/entities';
+import { useCallback, useEffect, useState } from "react";
+import { getSuperadminOverview } from "../application/getSuperadminOverview";
 import {
   addModuleToOverview,
   addRoleToOverview,
@@ -14,8 +7,15 @@ import {
   removeProfileFromOverview,
   upsertProfileInOverview,
   upsertRolePermissionInOverview,
-} from '../domain/metrics';
-import type { DashboardRepository } from '../domain/repository';
+} from "../../../shared/domain/dashboard/metrics";
+import { DashboardRepository } from "../../../shared/domain/dashboard/repository";
+import { AdminOverview } from "../../../shared/domain/dashboard/entities";
+import type { Profile } from "../../../shared/domain/profile/entities";
+import type {
+  ModuleNode,
+  RoleDefinition,
+  RolePermission,
+} from "../../../shared/domain/permission/entities";
 
 export function useSuperadminOverview(repository: DashboardRepository) {
   const [overview, setOverview] = useState<AdminOverview | null>(null);
@@ -29,7 +29,11 @@ export function useSuperadminOverview(repository: DashboardRepository) {
       const data = await getSuperadminOverview(repository);
       setOverview(data);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to load dashboard metrics.');
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Unable to load dashboard metrics.",
+      );
     } finally {
       setLoading(false);
     }
@@ -41,7 +45,9 @@ export function useSuperadminOverview(repository: DashboardRepository) {
 
   const handleProfileSaved = useCallback(
     (profile: Profile) => {
-      setOverview((prev) => (prev ? upsertProfileInOverview(prev, profile) : prev));
+      setOverview((prev) =>
+        prev ? upsertProfileInOverview(prev, profile) : prev,
+      );
       void reload();
     },
     [reload],
@@ -49,7 +55,9 @@ export function useSuperadminOverview(repository: DashboardRepository) {
 
   const handleProfileDeleted = useCallback(
     (id: string) => {
-      setOverview((prev) => (prev ? removeProfileFromOverview(prev, id) : prev));
+      setOverview((prev) =>
+        prev ? removeProfileFromOverview(prev, id) : prev,
+      );
       void reload();
     },
     [reload],
@@ -81,7 +89,9 @@ export function useSuperadminOverview(repository: DashboardRepository) {
 
   const handleRolePermissionSaved = useCallback(
     (permission: RolePermission) => {
-      setOverview((prev) => (prev ? upsertRolePermissionInOverview(prev, permission) : prev));
+      setOverview((prev) =>
+        prev ? upsertRolePermissionInOverview(prev, permission) : prev,
+      );
       void reload();
     },
     [reload],

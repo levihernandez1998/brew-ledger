@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { Pencil, Power, Shield, Trash2, UserPlus } from "lucide-react";
 import type { PhotoCapturePort } from "../../../shared/domain/camera/camera";
-import type { RoleDefinition } from "../../permissions/domain/entities";
 import {
   deleteUserProfile,
   setUserProfileStatus,
 } from "../application/manageProfiles";
-import { formatProfileFullName, type Profile } from "../domain/entities";
-import type { ProfileManagementRepository } from "../domain/repository";
 import { ProfileFormModal } from "./ProfileFormModal";
+import { Profile } from "../../../shared/domain/profile/entities";
+import type { RoleDefinition } from "../../../shared/domain/permission/entities";
+import { ProfileManagementRepository } from "../../../shared/domain/profile/repository";
 
 interface ProfileDirectoryCardProps {
   currentUserId: string;
